@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>島物送訂單運費查詢</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input, button { padding: 8px; margin: 5px; }
+    #result { margin-top: 20px; font-size: 1.2em; }
+  </style>
+</head>
+<body>
+  <h2>島物送訂單運費查詢</h2>
+  <input type="text" id="orderInput" placeholder="請輸入訂單號碼">
+  <button onclick="checkOrder()">查詢</button>
+
+  <div id="result"></div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbyWwNUIgFhe8Rq9altAd1WtKBxhhEBrUUaLi0XllmjuFIHCYmXPoe_a054qFH-KHdlt/exec"; // 換成你的部署網址
+
+    function checkOrder() {
+      const orderNumber = document.getElementById("orderInput").value.trim();
+      if (!orderNumber) {
+        document.getElementById("result").innerText = "⚠️ 請輸入訂單號碼";
+        return;
+      }
+
+      fetch(API_URL + "?order=" + encodeURIComponent(orderNumber))
+        .then(res => res.json())
+        .then(data => {
+          if (data.error) {
+            document.getElementById("result").innerText = "❌ " + data.error;
+          } else {
+            document.getElementById("result").innerHTML = `
+              ✅ 訂單號碼：${data.order}<br>
+              📦 數值：${data.value}<br>
+              💵 運費 (USD)：$${data.shipping}
+            `;
+          }
+        })
+        .catch(err => {
+          document.getElementById("result").innerText = "⚠️ 查詢失敗：" + err;
+        });
+    }
+  </script>
+</body>
+</html>
