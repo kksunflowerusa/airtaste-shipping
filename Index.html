@@ -2,19 +2,109 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 手機RWD關鍵 -->
   <title>島物送訂單運費查詢</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 20px; }
-    input, button { padding: 8px; margin: 5px; }
-    #result { margin-top: 20px; font-size: 1.2em; }
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    .container {
+      text-align: center;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      margin-top: 20px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 1.5em;
+    }
+    input {
+      padding: 12px;
+      width: 80%;
+      max-width: 300px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px;
+      margin-top: 10px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 80%;
+      max-width: 300px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.1em;
+      color: #222;
+      text-align: left;
+    }
+    .logo {
+      max-width: 200px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 10px;
+    }
+    .carrier {
+      max-width: 350px;
+      width: 100%;
+      height: auto;
+      margin-top: 30px;
+    }
+    /* 手機版調整 */
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+        max-width: 95%;
+      }
+      input, button {
+        width: 100%;
+        max-width: none;
+        font-size: 18px;
+      }
+      h2 {
+        font-size: 1.3em;
+      }
+    }
   </style>
 </head>
 <body>
-  <h2>島物送訂單運費查詢</h2>
-  <input type="text" id="orderInput" placeholder="請輸入訂單號碼">
-  <button onclick="checkOrder()">查詢</button>
+  <!-- 上方 logo -->
+  <img src="https://kksunflowerusa.github.io/logo/airtaste logo.jpg" alt="Logo" class="logo">
 
-  <div id="result"></div>
+  <div class="container">
+    <h2>島物送訂單運費查詢</h2>
+    <input type="text" id="orderInput" placeholder="請輸入訂單號碼">
+    <br>
+    <button onclick="checkOrder()">查詢</button>
+
+    <div id="result"></div>
+  </div>
+
+  <!-- 下方 carrier 圖片 -->
+  <img src="https://kksunflowerusa.github.io/carrier/carrier.png" alt="Carriers" class="carrier">
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyWwNUIgFhe8Rq9altAd1WtKBxhhEBrUUaLi0XllmjuFIHCYmXPoe_a054qFH-KHdlt/exec"; // 換成你的部署網址
@@ -34,7 +124,7 @@
           } else {
             document.getElementById("result").innerHTML = `
               ✅ 訂單號碼：${data.order}<br>
-              📦 數值：${data.value}<br>
+              📦 計費重量(磅)：${data.value}<br> 
               💵 運費 (USD)：$${data.shipping}
             `;
           }
